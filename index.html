@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Tester</title>
+<style>
+  body { text-align:center; font-family:Arial; margin-top:50px; }
+  #quote { font-size:22px; margin-bottom:20px; }
+  input { width:300px; padding:10px; font-size:18px; }
+</style>
+</head>
+<body>
+  <h2>Typing Speed Tester</h2>
+  <p id="quote">Type this: <b>JavaScript is awesome</b></p>
+  <input type="text" id="inputBox" placeholder="Start typing...">
+  <p id="result"></p>
+
+<script>
+  const input = document.getElementById("inputBox");
+  const result = document.getElementById("result");
+  const text = "JavaScript is awesome";
+  let startTime;
+
+  // Jab user typing start kare to time note karo
+  input.addEventListener("focus", () => {
+    startTime = new Date().getTime();
+  });
+
+  // Jab user pura likh de to speed calculate karo
+  input.addEventListener("input", () => {
+    if (input.value === text) {
+      let endTime = new Date().getTime();
+      let timeTaken = (endTime - startTime) / 1000;
+      result.textContent = `Time taken: ${timeTaken} seconds`;
+    }
+  });
+</script>
+</body>
+</html>
